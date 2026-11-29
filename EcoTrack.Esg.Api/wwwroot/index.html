@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EcoTrack ESG | Gestão Inteligente de Resíduos e Coleta Seletiva</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <!-- Topbar -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-icon">♻️</div>
+        <div>
+          <h1>EcoTrack <span>ESG</span></h1>
+          <p>Plataforma Inteligente de Reciclagem &amp; Coleta Seletiva • ASP.NET Core 8 (MVVM)</p>
+        </div>
+      </div>
+
+      <div class="auth-bar">
+        <div id="authStatusBadge" class="auth-badge anon">
+          <span class="dot"></span>
+          <span id="authStatusText">Visitante (Leitura &amp; Descarte)</span>
+        </div>
+        <button id="btnToggleLogin" class="btn btn-outline" onclick="toggleLoginModal()">
+          🔐 Autenticar Operador / Admin
+        </button>
+        <button id="btnLogout" class="btn btn-danger-outline hidden" onclick="logout()">
+          Sair
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Modal de Login JWT -->
+  <div id="loginModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>🔐 Autenticação JWT (RBAC)</h3>
+        <button class="btn-close" onclick="toggleLoginModal()">✕</button>
+      </div>
+      <p class="modal-subtitle">
+        Autentique-se para liberar operações críticas protegidas por token Bearer (cadastro de ecopontos, baixa de coletas e catálogo de resíduos).
+      </p>
+      <form id="loginForm" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label>Perfil Rápido (Credenciais Pré-configuradas)</label>
+          <div class="quick-roles">
+            <button type="button" class="chip active" onclick="fillCredentials('admin@ecotrack.com', '12345678')">ADMIN (Acesso Total)</button>
+            <button type="button" class="chip" onclick="fillCredentials('operador@ecotrack.com', '12345678')">OPERADOR (Ecopontos &amp; Coletas)</button>
+            <button type="button" class="chip" onclick="fillCredentials('cidadao@ecotrack.com', '12345678')">CIDADÃO</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="loginEmail">E-mail</label>
+          <input type="email" id="loginEmail" value="admin@ecotrack.com" required />
+        </div>
+        <div class="form-group">
+          <label for="loginSenha">Senha</label>
+          <input type="password" id="loginSenha" value="12345678" required minlength="8" />
+        </div>
+        <div id="loginError" class="alert alert-error hidden"></div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" onclick="toggleLoginModal()">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Gerar Token JWT &amp; Entrar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Conteúdo Principal -->
+  <main class="container main-content">
+    <!-- Banner de Feedback / Toast -->
+    <div id="feedbackBanner" class="feedback-banner hidden"></div>
+
+    <!-- KPIs Executivos ESG -->
+    <section class="kpi-section">
+      <div class="section-header">
+        <div>
+          <h2>📊 Indicadores Executivos de Sustentabilidade (ESG)</h2>
+          <p>Monitoramento em tempo real consumindo <code>GET /api/dashboard/indicadores</code></p>
+        </div>
+        <button class="btn btn-ghost" onclick="refreshAll()">🔄 Atualizar Dados</button>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card highlight">
+          <div class="kpi-label">Taxa de Conformidade Ambiental</div>
+          <div class="kpi-value" id="kpiConformidade">--%</div>
+          <div class="kpi-meta">
+            <span class="tag-ok" id="kpiCorretos">0 corretos</span> •
+            <span class="tag-warn" id="kpiIncorretos">0 incorretos</span>
+          </div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-label">Volume Total Descartado</div>
+          <div class="kpi-value" id="kpiKgDescartados">0,00 kg</div>
+          <div class="kpi-meta"><span id="kpiTotalDescartes">0</span> registros de descarte</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-label">Volume Reciclado (Coletado)</div>
+          <div class="kpi-value" id="kpiKgColetados">0,00 kg</div>
+          <div class="kpi-meta"><span id="kpiColetasRealizadas">0</span> coletas concluídas</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-label">Status dos Ecopontos &amp; Alertas</div>
+          <div class="kpi-value">
+            <span class="text-success" id="kpiPontosAtivos">0</span> Ativos /
+            <span class="text-danger" id="kpiPontosCheios">0</span> Cheios
+          </div>
+          <div class="kpi-meta"><span id="kpiNotifPendentes">0</span> alertas pendentes na fila</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Grid Principal: Simulador de Descarte + Ecopontos -->
+    <div class="workspace-grid">
+      <!-- Coluna Esquerda: Registro de Descarte &Novo Ecoponto -->
+      <aside class="sidebar-column">
+        <div class="panel-card">
+          <div class="panel-header">
+            <h3>🗑️ Registrar Descarte Seletivo</h3>
+            <span class="badge-route">POST /api/descartes</span>
+          </div>
+          <p class="panel-desc">
+            Valida se o resíduo condiz com o ecoponto, emite orientação educativa se incorreto e aciona coleta automática ao atingir o limite.
+          </p>
+          <form id="descarteForm" onsubmit="handleRegistrarDescarte(event)">
+            <div class="form-group">
+              <label for="descartePonto">Ecoponto de Destino</label>
+              <select id="descartePonto" required></select>
+            </div>
+            <div class="form-group">
+              <label for="descarteTipo">Resíduo Depositado</label>
+              <select id="descarteTipo" required></select>
+            </div>
+            <div class="form-group">
+              <label for="descarteKg">Quantidade (kg)</label>
+              <input type="number" id="descarteKg" step="0.1" min="0.1" max="5000" value="15.0" required />
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">
+              ♻️ Confirmar Descarte no Ecoponto
+            </button>
+          </form>
+
+          <!-- Resultado imediato do descarte -->
+          <div id="descarteResultBox" class="result-box hidden"></div>
+        </div>
+
+        <!-- Cadastro Rápido de Ecoponto (Protegido por JWT) -->
+        <div class="panel-card">
+          <div class="panel-header">
+            <h3>📍 Novo Ecoponto Inteligente</h3>
+            <span class="badge-route">POST /api/pontos-coleta</span>
+          </div>
+          <p class="panel-desc">
+            Operação crítica protegida por <strong>JWT (ADMIN / OPERADOR)</strong> e validação cruzada <code>IValidatableObject</code>.
+          </p>
+          <form id="novoPontoForm" onsubmit="handleCriarPonto(event)">
+            <div class="form-group">
+              <label for="pontoNome">Nome do Ecoponto</label>
+              <input type="text" id="pontoNome" placeholder="Ex: Ecoponto Vila Mariana - Metais" required minlength="3" />
+            </div>
+            <div class="form-group">
+              <label for="pontoLocal">Localização / Endereço</label>
+              <input type="text" id="pontoLocal" placeholder="Ex: Rua Domingos de Morais, 1800" required minlength="5" />
+            </div>
+            <div class="form-group">
+              <label for="pontoTipo">Tipo de Resíduo Aceito</label>
+              <select id="pontoTipo" required></select>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="pontoCapacidade">Capacidade (kg)</label>
+                <input type="number" id="pontoCapacidade" step="1" min="10" value="500" required />
+              </div>
+              <div class="form-group">
+                <label for="pontoLimite">Alerta em (kg)</label>
+                <input type="number" id="pontoLimite" step="1" min="5" value="400" required />
+              </div>
+            </div>
+            <button type="submit" class="btn btn-secondary btn-block">
+              ➕ Cadastrar Ecoponto (Requer Token)
+            </button>
+          </form>
+        </div>
+      </aside>
+
+      <!-- Coluna Direita: Abas de Recursos Paginados -->
+      <section class="content-column">
+        <!-- Navegação por Abas -->
+        <div class="tabs-bar">
+          <button class="tab-btn active" onclick="switchTab('pontos', this)">
+            📍 Ecopontos de Coleta
+          </button>
+          <button class="tab-btn" onclick="switchTab('coletas', this)">
+            🚛 Ordens de Coleta
+          </button>
+          <button class="tab-btn" onclick="switchTab('descartes', this)">
+            ♻️ Histórico de Descartes
+          </button>
+          <button class="tab-btn" onclick="switchTab('notificacoes', this)">
+            🔔 Alertas &amp; Notificações
+          </button>
+          <button class="tab-btn" onclick="switchTab('residuos', this)">
+            📘 Catálogo de Resíduos
+          </button>
+        </div>
+
+        <!-- ABA 1: ECOPONTOS -->
+        <div id="tab-pontos" class="tab-pane active">
+          <div class="pane-toolbar">
+            <div>
+              <h3>Monitoramento de Ecopontos &amp; Capacidade</h3>
+              <span class="sub-route">GET /api/pontos-coleta?page=0&amp;size=10</span>
+            </div>
+            <div class="filter-group">
+              <label>Filtrar Status:</label>
+              <select id="filtroStatusPonto" onchange="loadPontos(0)">
+                <option value="">Todos</option>
+                <option value="ATIVO">ATIVO</option>
+                <option value="CHEIO">CHEIO</option>
+                <option value="INATIVO">INATIVO</option>
+              </select>
+            </div>
+          </div>
+          <div id="pontosGrid" class="ecopontos-grid"></div>
+          <div id="pontosPagination" class="pagination-bar"></div>
+        </div>
+
+        <!-- ABA 2: ORDENS DE COLETA -->
+        <div id="tab-coletas" class="tab-pane hidden">
+          <div class="pane-toolbar">
+            <div>
+              <h3>Gestão de Ordens de Coleta Seletiva</h3>
+              <span class="sub-route">GET /api/coletas • PATCH /api/coletas/{id}/concluir</span>
+            </div>
+            <div class="filter-group">
+              <label>Status:</label>
+              <select id="filtroStatusColeta" onchange="loadColetas(0)">
+                <option value="">Todas</option>
+                <option value="SOLICITADA">SOLICITADA</option>
+                <option value="REALIZADA">REALIZADA</option>
+                <option value="CANCELADA">CANCELADA</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Ecoponto</th>
+                  <th>Data Solicitação</th>
+                  <th>Data Conclusão</th>
+                  <th>Peso Coletado</th>
+                  <th>Status</th>
+                  <th>Ações (ADMIN/OPERADOR)</th>
+                </tr>
+              </thead>
+              <tbody id="coletasTableBody"></tbody>
+            </table>
+          </div>
+          <div id="coletasPagination" class="pagination-bar"></div>
+        </div>
+
+        <!-- ABA 3: HISTÓRICO DE DESCARTES -->
+        <div id="tab-descartes" class="tab-pane hidden">
+          <div class="pane-toolbar">
+            <div>
+              <h3>Rastreabilidade e Auditoria de Descartes</h3>
+              <span class="sub-route">GET /api/descartes?page=0&amp;size=10</span>
+            </div>
+            <div class="filter-group">
+              <label>Conformidade:</label>
+              <select id="filtroCorretoDescarte" onchange="loadDescartes(0)">
+                <option value="">Todos</option>
+                <option value="S">Corretos (S)</option>
+                <option value="N">Incorretos (N)</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Ecoponto</th>
+                  <th>Resíduo Descartado</th>
+                  <th>Quantidade</th>
+                  <th>Data / Hora</th>
+                  <th>Conformidade ESG</th>
+                </tr>
+              </thead>
+              <tbody id="descartesTableBody"></tbody>
+            </table>
+          </div>
+          <div id="descartesPagination" class="pagination-bar"></div>
+        </div>
+
+        <!-- ABA 4: NOTIFICAÇÕES E ALERTAS -->
+        <div id="tab-notificacoes" class="tab-pane hidden">
+          <div class="pane-toolbar">
+            <div>
+              <h3>Fila de Alertas Ambientais e Educativos</h3>
+              <span class="sub-route">GET /api/notificacoes • PATCH /api/notificacoes/{id}/marcar-enviada</span>
+            </div>
+            <div class="filter-group">
+              <label>Status Envio:</label>
+              <select id="filtroStatusNotif" onchange="loadNotificacoes(0)">
+                <option value="">Todas</option>
+                <option value="PENDENTE">PENDENTE</option>
+                <option value="ENVIADO">ENVIADO</option>
+              </select>
+            </div>
+          </div>
+          <div id="notificacoesList" class="notif-list"></div>
+          <div id="notificacoesPagination" class="pagination-bar"></div>
+        </div>
+
+        <!-- ABA 5: CATÁLOGO DE TIPOS DE RESÍDUOS -->
+        <div id="tab-residuos" class="tab-pane hidden">
+          <div class="pane-toolbar">
+            <div>
+              <h3>Catálogo de Tipos de Resíduos &amp; Destinação Sustentável</h3>
+              <span class="sub-route">GET /api/tipos-residuos • POST /api/tipos-residuos (ADMIN)</span>
+            </div>
+          </div>
+
+          <form id="novoResiduoForm" class="inline-form" onsubmit="handleCriarResiduo(event)">
+            <input type="text" id="residuoNome" placeholder="Novo tipo (ex: Óleo Vegetal)" required minlength="2" />
+            <select id="residuoReciclavel">
+              <option value="S">Reciclável (S)</option>
+              <option value="N">Não Reciclável (N)</option>
+            </select>
+            <input type="text" id="residuoDestinacao" placeholder="Instrução de destinação correta..." required minlength="5" />
+            <button type="submit" class="btn btn-secondary">➕ Adicionar (ADMIN)</button>
+          </form>
+
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Material / Resíduo</th>
+                  <th>Reciclável</th>
+                  <th>Diretriz de Destinação Correta (ESG)</th>
+                </tr>
+              </thead>
+              <tbody id="residuosTableBody"></tbody>
+            </table>
+          </div>
+          <div id="residuosPagination" class="pagination-bar"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span><strong>EcoTrack ESG API</strong> • Desenvolvido em ASP.NET Core 8 (Padrão MVVM, EF Core Migrations, JWT &amp; xUnit)</span>
+      <span>FIAP • Fase 04</span>
+    </div>
+  </footer>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>
