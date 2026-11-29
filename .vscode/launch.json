@@ -13,7 +13,7 @@
       "serverReadyAction": {
         "action": "openExternally",
         "pattern": "\\bNow listening on:\\s+(https?://\\S+)",
-        "uriFormat": "%s"
+        "uriFormat": "%s/index.html"
       },
       "env": {
         "ASPNETCORE_ENVIRONMENT": "Development",
