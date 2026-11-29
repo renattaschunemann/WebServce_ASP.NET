@@ -1,0 +1,109 @@
+### ==============================================================================
+### ECOTRACK ESG API (.NET 8 MVVM) - REQUISIÇÕES HTTP CLIENT (VS Code REST Client)
+### ==============================================================================
+
+@baseUrl = http://localhost:8080
+
+### 1. Autenticação - Login como ADMIN (Retorna Token JWT)
+# @name loginAdmin
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "login": "admin@ecotrack.com",
+  "senha": "12345678"
+}
+
+### Variável de Token capturada automaticamente do loginAdmin no VS Code REST Client
+@token = {{loginAdmin.response.body.token}}
+
+### 2. Dashboard Executivo ESG - Indicadores Consolidados (GET 200)
+GET {{baseUrl}}/api/dashboard/indicadores
+
+### 3. Tipos de Resíduos - Listar Todos com Paginação (GET 200)
+GET {{baseUrl}}/api/tipos-residuos?page=0&size=10
+
+### 4. Tipos de Resíduos - Buscar por ID (GET 200)
+GET {{baseUrl}}/api/tipos-residuos/1
+
+### 5. Tipos de Resíduos - Cadastrar Novo (POST - Requer Token ADMIN)
+POST {{baseUrl}}/api/tipos-residuos
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "nome": "Baterias e Pilhas Portáteis",
+  "reciclavel": "S",
+  "destinacaoCorreta": "Logística reversa obrigatória em postos e cooperativas especializadas"
+}
+
+### 6. Pontos de Coleta - Listar Todos com Paginação e Ocupação (%) (GET 200)
+GET {{baseUrl}}/api/pontos-coleta?page=0&size=10
+
+### 7. Pontos de Coleta - Filtrar por Status CHEIO (GET 200)
+GET {{baseUrl}}/api/pontos-coleta?status=CHEIO&page=0&size=10
+
+### 8. Pontos de Coleta - Cadastrar Novo Ecoponto (POST - Requer ADMIN ou OPERADOR)
+POST {{baseUrl}}/api/pontos-coleta
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "idTipoResiduo": 1,
+  "nome": "Ecoponto Bairro Novo - Plásticos",
+  "localizacao": "Av. Paulista, 2500 - Bela Vista",
+  "capacidadeKg": 400.00,
+  "limiteAlertaKg": 320.00
+}
+
+### 9. Descartes - Listar Histórico Paginado (GET 200)
+GET {{baseUrl}}/api/descartes?page=0&size=10
+
+### 10. Descartes - Registrar Descarte Correto (Plástico no Ecoponto 1) (POST 201)
+POST {{baseUrl}}/api/descartes
+Content-Type: application/json
+
+{
+  "idPonto": 1,
+  "idTipoResiduo": 1,
+  "quantidadeKg": 18.50
+}
+
+### 11. Descartes - Registrar Descarte Incorreto com Feedback Educativo ESG (POST 201)
+POST {{baseUrl}}/api/descartes
+Content-Type: application/json
+
+{
+  "idPonto": 1,
+  "idTipoResiduo": 3,
+  "quantidadeKg": 5.00
+}
+
+### 12. Descartes - Registrar Descarte que Atinge Limite de Alerta e Aciona Coleta Automática (POST 201)
+POST {{baseUrl}}/api/descartes
+Content-Type: application/json
+
+{
+  "idPonto": 1,
+  "idTipoResiduo": 1,
+  "quantidadeKg": 300.00
+}
+
+### 13. Coletas - Listar Ordens de Serviço Paginadas (GET 200)
+GET {{baseUrl}}/api/coletas?page=0&size=10
+
+### 14. Coletas - Concluir Coleta e Reativar Ecoponto (PATCH - Requer ADMIN ou OPERADOR)
+PATCH {{baseUrl}}/api/coletas/1/concluir
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "quantidadeColetadaKg": 480.00
+}
+
+### 15. Notificações - Listar Alertas e Mensagens Paginadas (GET 200)
+GET {{baseUrl}}/api/notificacoes?page=0&size=10
+
+### 16. Notificações - Listar Fila de Pendentes (GET 200)
+GET {{baseUrl}}/api/notificacoes/pendentes?page=0&size=10
+

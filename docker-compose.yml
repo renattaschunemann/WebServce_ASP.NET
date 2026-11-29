@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  ecotrack-esg-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ecotrack-esg-dotnet-api
+    restart: unless-stopped
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=http://+:8080
+      - DatabaseProvider=Sqlite
+      - ConnectionStrings__SqliteConnection=Data Source=/app/ecotrack_esg.db
+      - ConnectionStrings__OracleConnection=Data Source=oracle.fiap.com.br:1521/ORCL;User Id=RM568149;Password=221005;
+      - Jwt__Key=EcoTrackESGSecretKeyForJwtTokenGenerationSecurity2026FIAP
+    ports:
+      - "8080:8080"
+    networks:
+      - ecotrack-net
+
+networks:
+  ecotrack-net:
+    driver: bridge
+

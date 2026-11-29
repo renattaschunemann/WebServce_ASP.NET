@@ -1,0 +1,823 @@
+﻿type: collection.insomnia.rest/5.0
+schema_version: "5.1"
+name: EcoTrack ESG API (FIAP)
+meta:
+  id: wrk_72133be6219748798bf400e809b01a09
+  created: 1793240074831
+  modified: 1793240074831
+  description: "Collection completa para o microsserviço RESTful EcoTrack ESG (FIAP) com testes CRUD completos"
+collection:
+  - name: 1. Autenticação
+    meta:
+      id: fld_946cb908c33e471fa3dcba6175dcc3
+      created: 1793240074831
+      modified: 1793240074831
+      sortKey: -1793240074831
+      description: ""
+    children:
+      - url: "{{ _.baseUrl }}/api/auth/login"
+        name: Login (Admin)
+        meta:
+          id: req_de45a3c9d32f45d9a9b2cfc3df9ff8
+          created: 1793240074832
+          modified: 1793240074832
+          isPrivate: false
+          description: ""
+          sortKey: -1793240074832
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "login": "admin@ecotrack.com",
+              "senha": "12345678"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: Authorization
+            value: Bearer {{ _.tokenJwt }}
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.baseUrl }}/api/auth/login"
+        name: Login (Cidadão)
+        meta:
+          id: req_cda1865035014bf694f520099a2fda
+          created: 1793240074833
+          modified: 1793240074833
+          isPrivate: false
+          description: ""
+          sortKey: -1793240074833
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "login": "cidadao@ecotrack.com",
+              "senha": "12345678"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: Authorization
+            value: Bearer {{ _.tokenJwt }}
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.baseUrl }}/api/auth/register"
+        name: Registrar Novo Usuário
+        meta:
+          id: req_b5def373de244e26a09a52c494fe2b
+          created: 1793240074834
+          modified: 1793240074834
+          isPrivate: false
+          description: ""
+          sortKey: -1793240074834
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "login": "novo.cidadao@ecotrack.com",
+              "senha": "12345678",
+              "role": "CIDADAO"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: Authorization
+            value: Bearer {{ _.tokenJwt }}
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: 2. Tipos de Resíduos
+    meta:
+      id: fld_b0e0bb14261c46709c62e050e8623b
+      created: 1793240074835
+      modified: 1793240074835
+      sortKey: -1793240074835
+      description: ""
+    children:
+      - url: "{{ _.baseUrl }}/api/tipos-residuos?page=0&size=10"
+        name: Listar Catálogo de Resíduos (GET)
+        meta:
+          id: req_787702e51a17494e98292c7119ed63
+          created: 1793240074836
+          modified: 1793240074836
+          isPrivate: false
+          description: ""
+          sortKey: -1793240074836
+        method: GET
+        headers: []
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.baseUrl }}/api/tipos-residuos/1"
+        name: Buscar Tipo de Resíduo por ID (GET)
+        meta:
+          id: req_db776b58931c4137953d81025600ab
+          created: 1793240074837
+          modified: 1793240074837
+          isPrivate: false
+          description: ""
+          sortKey: -1793240074837
+        method: GET
+        headers: []
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.baseUrl }}/api/tipos-residuos"
+        name: Cadastrar Novo Tipo de Resíduo (POST)
+        meta:
+          id: req_a45d1f0cbfd34f76bbdd212b2a6c62
+          created: 1793240074838
+          modified: 1793240074838
+          isPrivate: false
+          description: ""
+          sortKey: -1793240074838
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "nome": "Baterias e Pilhas Port?teis",
+              "reciclavel": "S",
+              "destinacaoCorreta": "Logística reversa obrigat?ria em postos e cooperativas especializadas"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: Authorization
+            value: Bearer {{ _.tokenJwt }}
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.baseUrl }}/api/tipos-residuos/1"
+        name: Atualizar Tipo de Resíduo (PUT)
+        meta:
+          id: req_a2f73d08f71a446f8edd19f25467bf
+          created: 1793240074839
+          modified: 1793240074839
+          isPrivate: false
+          description: ""
+          sortKey: -1793240074839
+        method: PUT
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "nome": "Plásticos e Polímeros Recicl?veis",
+              "reciclavel": "S",
+              "destinacaoCorreta": "Lavar embalagens com ?gua de reuso para retirar res?duos orgânicos"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: Authorization
+            value: Bearer {{ _.tokenJwt }}
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.baseUrl }}/api/tipos-residuos/6"
+        name: Excluir Tipo de Resíduo (DELETE)
+        meta:
+          id: req_9b583a6f5b0a4825bc8f3361dfb190
+          created: 1793240074840
+          modified: 1793240074840
+          isPrivate: false
+          description: ""
+          sortKey: -1793240074840
+        method: DELETE
+        headers: []
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: 3. Pontos de Coleta
+    meta:
+      id: fld_52e87987860149849a6e7f09e184da
+      created: 1793240074841
+      modified: 1793240074841
+      sortKey: -1793240074841
+      description: ""
+    children:
+      - url: "{{ _.baseUrl }}/api/pontos-coleta"
+        name: Listar Pontos de Coleta (GET)
+        meta:
+          id: req_2e485fc66402452199bb01e5b0a134
+          created: 1793240074842
+          modified: 1793240074842
+          isPrivate: false
+          description: ""
+          sortKey: -1793240074842
+        method: GET
+        headers: []
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.baseUrl }}/api/pontos-coleta?status=CHEIO"
+        name: Filtrar Pontos por Status CHEIO (GET)
+        meta:
+          id: req_e58ee82c9d5d40a69356894f4e6de9
+          created: 1793240074843
+          modified: 1793240074843
+          isPrivate: false
+          description: ""
+          sortKey: -1793240074843
+        method: GET
+        headers: []
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.baseUrl }}/api/pontos-coleta/1"
+        name: Buscar Ponto de Coleta por ID (GET)
+        meta:
+          id: req_23eae8f4f68f463b99a9f5bfeed16a
+          created: 1793240074844
+          modified: 1793240074844
+          isPrivate: false
+          description: ""
+          sortKey: -1793240074844
+        method: GET
+        headers: []
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.baseUrl }}/api/pontos-coleta"
+        name: Cadastrar Ponto de Coleta (POST)
+        meta:
+          id: req_e0ec2e327b10404f8dbce4c49fdc0e
+          created: 1793240074845
+          modified: 1793240074845
+          isPrivate: false
+          description: ""
+          sortKey: -1793240074845
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "idTipoResiduo": 1,
+              "nome": "Ecoponto Bairro Novo - Plásticos",
+              "localizacao": "Av. Paulista, 2500 - Bela Vista",
+              "capacidadeKg": 400.0,
+              "limiteAlertaKg": 320.0
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: Authorization
+            value: Bearer {{ _.tokenJwt }}
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.baseUrl }}/api/pontos-coleta/1"
+        name: Atualizar Ponto de Coleta (PUT)
+        meta:
+          id: req_c40654fb5e8d4a6a955d5e04ab75f5
+          created: 1793240074846
+          modified: 1793240074846
+          isPrivate: false
+          description: ""
+          sortKey: -1793240074846
+        method: PUT
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "idTipoResiduo": 1,
+              "nome": "Ecoponto Central - Plásticos Expandido",
+              "localizacao": "Pra?a da S?, 100 - Centro Histórico",
+              "capacidadeKg": 600.0,
+              "limiteAlertaKg": 480.0
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: Authorization
+            value: Bearer {{ _.tokenJwt }}
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.baseUrl }}/api/pontos-coleta/1/status"
+        name: Alterar Status Operacional do Ponto (PATCH)
+        meta:
+          id: req_8d0dd2e25d2041d5bd6adefd03a299
+          created: 1793240074847
+          modified: 1793240074847
+          isPrivate: false
+          description: ""
+          sortKey: -1793240074847
+        method: PATCH
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "status": "INATIVO"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: Authorization
+            value: Bearer {{ _.tokenJwt }}
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.baseUrl }}/api/pontos-coleta/4"
+        name: Excluir Ponto de Coleta (DELETE)
+        meta:
+          id: req_6c3e732ef0f2426cab7fb47cd0f767
+          created: 1793240074848
+          modified: 1793240074848
+          isPrivate: false
+          description: ""
+          sortKey: -1793240074848
+        method: DELETE
+        headers: []
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: 4. Descartes (Rastreamento ESG & Automa??es)
+    meta:
+      id: fld_0b974d4790f441e2968164e23b4ccf
+      created: 1793240074849
+      modified: 1793240074849
+      sortKey: -1793240074849
+      description: ""
+    children:
+      - url: "{{ _.baseUrl }}/api/descartes"
+        name: Registrar Descarte CORRETO (POST)
+        meta:
+          id: req_0e8527cdb146474b85a8f02fcd2c0a
+          created: 1793240074850
+          modified: 1793240074850
+          isPrivate: false
+          description: ""
+          sortKey: -1793240074850
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "idPonto": 1,
+              "idTipoResiduo": 1,
+              "quantidadeKg": 15.5
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: Authorization
+            value: Bearer {{ _.tokenJwt }}
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.baseUrl }}/api/descartes"
+        name: Registrar Descarte INCORRETO (POST - Feedback Educativo)
+        meta:
+          id: req_5bd7b69e60ec421e8fec7c9efbdfbe
+          created: 1793240074851
+          modified: 1793240074851
+          isPrivate: false
+          description: ""
+          sortKey: -1793240074851
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "idPonto": 1,
+              "idTipoResiduo": 3,
+              "quantidadeKg": 5.0
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: Authorization
+            value: Bearer {{ _.tokenJwt }}
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.baseUrl }}/api/descartes"
+        name: Registrar Descarte Limite Alerta (POST - Automa??o)
+        meta:
+          id: req_f052a7060dd64a5885dc847856becf
+          created: 1793240074852
+          modified: 1793240074852
+          isPrivate: false
+          description: ""
+          sortKey: -1793240074852
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "idPonto": 1,
+              "idTipoResiduo": 1,
+              "quantidadeKg": 300.0
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: Authorization
+            value: Bearer {{ _.tokenJwt }}
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.baseUrl }}/api/descartes"
+        name: Listar Histórico de Descartes (GET)
+        meta:
+          id: req_c186f13d76e04cc4a689e24ba56c75
+          created: 1793240074853
+          modified: 1793240074853
+          isPrivate: false
+          description: ""
+          sortKey: -1793240074853
+        method: GET
+        headers: []
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.baseUrl }}/api/descartes?correto=N"
+        name: Filtrar Apenas Descartes Incorretos (GET)
+        meta:
+          id: req_b1ee4f52835a4bf3984fef6e9b4cb7
+          created: 1793240074854
+          modified: 1793240074854
+          isPrivate: false
+          description: ""
+          sortKey: -1793240074854
+        method: GET
+        headers: []
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.baseUrl }}/api/descartes/1"
+        name: Buscar Descarte por ID (GET)
+        meta:
+          id: req_e424bbd2ff4c4687869e67a8bbe41f
+          created: 1793240074855
+          modified: 1793240074855
+          isPrivate: false
+          description: ""
+          sortKey: -1793240074855
+        method: GET
+        headers: []
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: 5. Gestão de Coletas
+    meta:
+      id: fld_a93835fd790d4ef9b96644f0b21f41
+      created: 1793240074856
+      modified: 1793240074856
+      sortKey: -1793240074856
+      description: ""
+    children:
+      - url: "{{ _.baseUrl }}/api/coletas"
+        name: Listar Ordens de Coleta (GET)
+        meta:
+          id: req_c1ce93a5d81d4dd7950d8df19e8cb6
+          created: 1793240074857
+          modified: 1793240074857
+          isPrivate: false
+          description: ""
+          sortKey: -1793240074857
+        method: GET
+        headers: []
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.baseUrl }}/api/coletas?status=SOLICITADA"
+        name: Filtrar Coletas Solicitadas (GET)
+        meta:
+          id: req_dd773d2edcc24b7ab7a7812df61ce7
+          created: 1793240074858
+          modified: 1793240074858
+          isPrivate: false
+          description: ""
+          sortKey: -1793240074858
+        method: GET
+        headers: []
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.baseUrl }}/api/coletas/1"
+        name: Buscar Ordem de Coleta por ID (GET)
+        meta:
+          id: req_f264c11f34a04649afdc108095fe0f
+          created: 1793240074859
+          modified: 1793240074859
+          isPrivate: false
+          description: ""
+          sortKey: -1793240074859
+        method: GET
+        headers: []
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.baseUrl }}/api/coletas/solicitar"
+        name: Solicitar Coleta Manual (POST)
+        meta:
+          id: req_0badd3067ef748e99edda3faf2c84b
+          created: 1793240074860
+          modified: 1793240074860
+          isPrivate: false
+          description: ""
+          sortKey: -1793240074860
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "idPonto": 2
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: Authorization
+            value: Bearer {{ _.tokenJwt }}
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.baseUrl }}/api/coletas/1/concluir"
+        name: Concluir Coleta e Reativar Ponto (PATCH)
+        meta:
+          id: req_e40bb9e1acbd4bf49cf7d915ca7e65
+          created: 1793240074861
+          modified: 1793240074861
+          isPrivate: false
+          description: ""
+          sortKey: -1793240074861
+        method: PATCH
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "quantidadeColetadaKg": 480.0
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: Authorization
+            value: Bearer {{ _.tokenJwt }}
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.baseUrl }}/api/coletas/1/cancelar"
+        name: Cancelar Ordem de Coleta (PATCH)
+        meta:
+          id: req_4c791b09643744cfae8a4692703052
+          created: 1793240074862
+          modified: 1793240074862
+          isPrivate: false
+          description: ""
+          sortKey: -1793240074862
+        method: PATCH
+        headers: []
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: 6. Notificações e Alertas
+    meta:
+      id: fld_c483890c77054683aa3170187ec6bf
+      created: 1793240074863
+      modified: 1793240074863
+      sortKey: -1793240074863
+      description: ""
+    children:
+      - url: "{{ _.baseUrl }}/api/notificacoes"
+        name: Listar Todas as Notificações (GET)
+        meta:
+          id: req_35c8b7941f404599872f36757ed62b
+          created: 1793240074864
+          modified: 1793240074864
+          isPrivate: false
+          description: ""
+          sortKey: -1793240074864
+        method: GET
+        headers: []
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.baseUrl }}/api/notificacoes/pendentes"
+        name: Listar Notificações Pendentes (GET)
+        meta:
+          id: req_752a69bb159c4ad2a2dc1450423f93
+          created: 1793240074865
+          modified: 1793240074865
+          isPrivate: false
+          description: ""
+          sortKey: -1793240074865
+        method: GET
+        headers: []
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.baseUrl }}/api/notificacoes/1/marcar-enviada"
+        name: Marcar Notificação como Enviada (PATCH)
+        meta:
+          id: req_050dfea64e1c4bdc9431b5f649bf23
+          created: 1793240074866
+          modified: 1793240074866
+          isPrivate: false
+          description: ""
+          sortKey: -1793240074866
+        method: PATCH
+        headers: []
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: 7. Dashboard & Indicadores ESG
+    meta:
+      id: fld_6761f0b195b044c28d1df3169eb8fa
+      created: 1793240074867
+      modified: 1793240074867
+      sortKey: -1793240074867
+      description: ""
+    children:
+      - url: "{{ _.baseUrl }}/api/dashboard/indicadores"
+        name: Consultar Indicadores Consolidados ESG (GET)
+        meta:
+          id: req_9781001865d647d99e60c3838d89a2
+          created: 1793240074868
+          modified: 1793240074868
+          isPrivate: false
+          description: ""
+          sortKey: -1793240074868
+        method: GET
+        headers: []
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+cookieJar:
+  name: Default Jar
+  meta:
+    id: jar_bb817983fc76f1f7a380e624740290aba53b3b67
+    created: 1793240075225
+    modified: 1793240075225
+environments:
+  name: Base Environment
+  meta:
+    id: env_f740a9d6bc7e4a379962c83b0a82dc15
+    created: 1793240074834
+    modified: 1793240074834
+    isPrivate: false
+  data:
+    baseUrl: http://localhost:8080
+    tokenJwt: ""
+
