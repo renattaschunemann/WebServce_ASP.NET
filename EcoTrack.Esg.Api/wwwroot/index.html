@@ -82,7 +82,7 @@
       <div class="section-header">
         <div>
           <h2>📊 Indicadores Executivos de Sustentabilidade (ESG)</h2>
-          <p>Monitoramento em tempo real consumindo <code>GET /api/dashboard/indicadores</code></p>
+          <p>Monitoramento consolidado em tempo real da operação de reciclagem e coleta seletiva</p>
         </div>
         <button class="btn btn-ghost" onclick="refreshAll()">🔄 Atualizar Dados</button>
       </div>
@@ -127,7 +127,6 @@
         <div class="panel-card">
           <div class="panel-header">
             <h3>🗑️ Registrar Descarte Seletivo</h3>
-            <span class="badge-route">POST /api/descartes</span>
           </div>
           <p class="panel-desc">
             Valida se o resíduo condiz com o ecoponto, emite orientação educativa se incorreto e aciona coleta automática ao atingir o limite.
@@ -158,10 +157,9 @@
         <div class="panel-card">
           <div class="panel-header">
             <h3>📍 Novo Ecoponto Inteligente</h3>
-            <span class="badge-route">POST /api/pontos-coleta</span>
           </div>
           <p class="panel-desc">
-            Operação crítica protegida por <strong>JWT (ADMIN / OPERADOR)</strong> e validação cruzada <code>IValidatableObject</code>.
+            Cadastre novos contêineres de coleta seletiva definindo a capacidade total e o limite preventivo de alerta.
           </p>
           <form id="novoPontoForm" onsubmit="handleCriarPonto(event)">
             <div class="form-group">
@@ -219,7 +217,6 @@
           <div class="pane-toolbar">
             <div>
               <h3>Monitoramento de Ecopontos &amp; Capacidade</h3>
-              <span class="sub-route">GET /api/pontos-coleta?page=0&amp;size=10</span>
             </div>
             <div class="filter-group">
               <label>Filtrar Status:</label>
@@ -240,7 +237,6 @@
           <div class="pane-toolbar">
             <div>
               <h3>Gestão de Ordens de Coleta Seletiva</h3>
-              <span class="sub-route">GET /api/coletas • PATCH /api/coletas/{id}/concluir</span>
             </div>
             <div class="filter-group">
               <label>Status:</label>
@@ -262,7 +258,7 @@
                   <th>Data Conclusão</th>
                   <th>Peso Coletado</th>
                   <th>Status</th>
-                  <th>Ações (ADMIN/OPERADOR)</th>
+                  <th>Ações</th>
                 </tr>
               </thead>
               <tbody id="coletasTableBody"></tbody>
@@ -276,7 +272,6 @@
           <div class="pane-toolbar">
             <div>
               <h3>Rastreabilidade e Auditoria de Descartes</h3>
-              <span class="sub-route">GET /api/descartes?page=0&amp;size=10</span>
             </div>
             <div class="filter-group">
               <label>Conformidade:</label>
@@ -310,7 +305,6 @@
           <div class="pane-toolbar">
             <div>
               <h3>Fila de Alertas Ambientais e Educativos</h3>
-              <span class="sub-route">GET /api/notificacoes • PATCH /api/notificacoes/{id}/marcar-enviada</span>
             </div>
             <div class="filter-group">
               <label>Status Envio:</label>
@@ -330,7 +324,6 @@
           <div class="pane-toolbar">
             <div>
               <h3>Catálogo de Tipos de Resíduos &amp; Destinação Sustentável</h3>
-              <span class="sub-route">GET /api/tipos-residuos • POST /api/tipos-residuos (ADMIN)</span>
             </div>
           </div>
 
