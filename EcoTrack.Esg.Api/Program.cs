@@ -21,7 +21,8 @@ builder.Services.AddDbContext<AppDbContext>(options =>
     if (dbProvider.Equals("Oracle", StringComparison.OrdinalIgnoreCase))
     {
         var oracleConn = builder.Configuration.GetConnectionString("OracleConnection");
-        options.UseOracle(oracleConn);
+        options.UseOracle(oracleConn, oracleOptions =>
+            oracleOptions.UseOracleSQLCompatibility(OracleSQLCompatibility.DatabaseVersion19));
     }
     else if (dbProvider.Equals("SqlServer", StringComparison.OrdinalIgnoreCase))
     {

@@ -18,7 +18,7 @@ namespace EcoTrack.Esg.Api.Migrations
                 columns: table => new
                 {
                     id_tipo_residuo = table.Column<long>(type: "NUMBER(19)", nullable: false)
-                        .Annotation("Oracle:Identity", "START WITH 1 INCREMENT BY 1"),
+                        .Annotation("Oracle:Identity", "START WITH 7 INCREMENT BY 1"),
                     nome = table.Column<string>(type: "NVARCHAR2(60)", maxLength: 60, nullable: false),
                     reciclavel = table.Column<string>(type: "NVARCHAR2(1)", maxLength: 1, nullable: false),
                     destinacao_correta = table.Column<string>(type: "NVARCHAR2(200)", maxLength: 200, nullable: false)
@@ -33,7 +33,7 @@ namespace EcoTrack.Esg.Api.Migrations
                 columns: table => new
                 {
                     id_usuario = table.Column<long>(type: "NUMBER(19)", nullable: false)
-                        .Annotation("Oracle:Identity", "START WITH 1 INCREMENT BY 1"),
+                        .Annotation("Oracle:Identity", "START WITH 5 INCREMENT BY 1"),
                     login = table.Column<string>(type: "NVARCHAR2(100)", maxLength: 100, nullable: false),
                     senha = table.Column<string>(type: "NVARCHAR2(255)", maxLength: 255, nullable: false),
                     role = table.Column<string>(type: "NVARCHAR2(20)", maxLength: 20, nullable: false)
@@ -48,7 +48,7 @@ namespace EcoTrack.Esg.Api.Migrations
                 columns: table => new
                 {
                     id_ponto = table.Column<long>(type: "NUMBER(19)", nullable: false)
-                        .Annotation("Oracle:Identity", "START WITH 1 INCREMENT BY 1"),
+                        .Annotation("Oracle:Identity", "START WITH 5 INCREMENT BY 1"),
                     id_tipo_residuo = table.Column<long>(type: "NUMBER(19)", nullable: false),
                     nome = table.Column<string>(type: "NVARCHAR2(80)", maxLength: 80, nullable: false),
                     localizacao = table.Column<string>(type: "NVARCHAR2(150)", maxLength: 150, nullable: false),
@@ -73,7 +73,7 @@ namespace EcoTrack.Esg.Api.Migrations
                 columns: table => new
                 {
                     id_coleta = table.Column<long>(type: "NUMBER(19)", nullable: false)
-                        .Annotation("Oracle:Identity", "START WITH 1 INCREMENT BY 1"),
+                        .Annotation("Oracle:Identity", "START WITH 5 INCREMENT BY 1"),
                     id_ponto = table.Column<long>(type: "NUMBER(19)", nullable: false),
                     data_solicitacao = table.Column<DateTime>(type: "TIMESTAMP(7)", nullable: false),
                     data_coleta = table.Column<DateTime>(type: "TIMESTAMP(7)", nullable: true),
@@ -96,7 +96,7 @@ namespace EcoTrack.Esg.Api.Migrations
                 columns: table => new
                 {
                     id_descarte = table.Column<long>(type: "NUMBER(19)", nullable: false)
-                        .Annotation("Oracle:Identity", "START WITH 1 INCREMENT BY 1"),
+                        .Annotation("Oracle:Identity", "START WITH 5 INCREMENT BY 1"),
                     id_ponto = table.Column<long>(type: "NUMBER(19)", nullable: false),
                     id_tipo_residuo = table.Column<long>(type: "NUMBER(19)", nullable: false),
                     quantidade_kg = table.Column<decimal>(type: "decimal(10,2)", nullable: false),
@@ -125,7 +125,7 @@ namespace EcoTrack.Esg.Api.Migrations
                 columns: table => new
                 {
                     id_notificacao = table.Column<long>(type: "NUMBER(19)", nullable: false)
-                        .Annotation("Oracle:Identity", "START WITH 1 INCREMENT BY 1"),
+                        .Annotation("Oracle:Identity", "START WITH 5 INCREMENT BY 1"),
                     id_ponto = table.Column<long>(type: "NUMBER(19)", nullable: false),
                     id_descarte = table.Column<long>(type: "NUMBER(19)", nullable: true),
                     tipo_notificacao = table.Column<string>(type: "NVARCHAR2(30)", maxLength: 30, nullable: false),
