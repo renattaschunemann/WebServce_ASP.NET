@@ -1,14 +1,14 @@
-﻿using System;
+using System;
 using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
 #pragma warning disable CA1814 // Prefer jagged arrays over multidimensional
 
-namespace EcoTrack.Esg.Api.Data.Migrations
+namespace EcoTrack.Esg.Api.Migrations
 {
     /// <inheritdoc />
-    public partial class InitialCreateEsgSchema : Migration
+    public partial class InitialCreateOracleEsgSchema : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -17,11 +17,11 @@ namespace EcoTrack.Esg.Api.Data.Migrations
                 name: "TB_TIPO_RESIDUO",
                 columns: table => new
                 {
-                    id_tipo_residuo = table.Column<long>(type: "INTEGER", nullable: false)
-                        .Annotation("Sqlite:Autoincrement", true),
-                    nome = table.Column<string>(type: "TEXT", maxLength: 60, nullable: false),
-                    reciclavel = table.Column<string>(type: "TEXT", maxLength: 1, nullable: false),
-                    destinacao_correta = table.Column<string>(type: "TEXT", maxLength: 200, nullable: false)
+                    id_tipo_residuo = table.Column<long>(type: "NUMBER(19)", nullable: false)
+                        .Annotation("Oracle:Identity", "START WITH 1 INCREMENT BY 1"),
+                    nome = table.Column<string>(type: "NVARCHAR2(60)", maxLength: 60, nullable: false),
+                    reciclavel = table.Column<string>(type: "NVARCHAR2(1)", maxLength: 1, nullable: false),
+                    destinacao_correta = table.Column<string>(type: "NVARCHAR2(200)", maxLength: 200, nullable: false)
                 },
                 constraints: table =>
                 {
@@ -32,11 +32,11 @@ namespace EcoTrack.Esg.Api.Data.Migrations
                 name: "TB_USUARIO",
                 columns: table => new
                 {
-                    id_usuario = table.Column<long>(type: "INTEGER", nullable: false)
-                        .Annotation("Sqlite:Autoincrement", true),
-                    login = table.Column<string>(type: "TEXT", maxLength: 100, nullable: false),
-                    senha = table.Column<string>(type: "TEXT", maxLength: 255, nullable: false),
-                    role = table.Column<string>(type: "TEXT", maxLength: 20, nullable: false)
+                    id_usuario = table.Column<long>(type: "NUMBER(19)", nullable: false)
+                        .Annotation("Oracle:Identity", "START WITH 1 INCREMENT BY 1"),
+                    login = table.Column<string>(type: "NVARCHAR2(100)", maxLength: 100, nullable: false),
+                    senha = table.Column<string>(type: "NVARCHAR2(255)", maxLength: 255, nullable: false),
+                    role = table.Column<string>(type: "NVARCHAR2(20)", maxLength: 20, nullable: false)
                 },
                 constraints: table =>
                 {
@@ -47,15 +47,15 @@ namespace EcoTrack.Esg.Api.Data.Migrations
                 name: "TB_PONTO_COLETA",
                 columns: table => new
                 {
-                    id_ponto = table.Column<long>(type: "INTEGER", nullable: false)
-                        .Annotation("Sqlite:Autoincrement", true),
-                    id_tipo_residuo = table.Column<long>(type: "INTEGER", nullable: false),
-                    nome = table.Column<string>(type: "TEXT", maxLength: 80, nullable: false),
-                    localizacao = table.Column<string>(type: "TEXT", maxLength: 150, nullable: false),
+                    id_ponto = table.Column<long>(type: "NUMBER(19)", nullable: false)
+                        .Annotation("Oracle:Identity", "START WITH 1 INCREMENT BY 1"),
+                    id_tipo_residuo = table.Column<long>(type: "NUMBER(19)", nullable: false),
+                    nome = table.Column<string>(type: "NVARCHAR2(80)", maxLength: 80, nullable: false),
+                    localizacao = table.Column<string>(type: "NVARCHAR2(150)", maxLength: 150, nullable: false),
                     capacidade_kg = table.Column<decimal>(type: "decimal(10,2)", nullable: false),
                     limite_alerta_kg = table.Column<decimal>(type: "decimal(10,2)", nullable: false),
                     volume_atual_kg = table.Column<decimal>(type: "decimal(10,2)", nullable: false),
-                    status = table.Column<string>(type: "TEXT", maxLength: 15, nullable: false)
+                    status = table.Column<string>(type: "NVARCHAR2(15)", maxLength: 15, nullable: false)
                 },
                 constraints: table =>
                 {
@@ -72,13 +72,13 @@ namespace EcoTrack.Esg.Api.Data.Migrations
                 name: "TB_COLETA",
                 columns: table => new
                 {
-                    id_coleta = table.Column<long>(type: "INTEGER", nullable: false)
-                        .Annotation("Sqlite:Autoincrement", true),
-                    id_ponto = table.Column<long>(type: "INTEGER", nullable: false),
-                    data_solicitacao = table.Column<DateTime>(type: "TEXT", nullable: false),
-                    data_coleta = table.Column<DateTime>(type: "TEXT", nullable: true),
+                    id_coleta = table.Column<long>(type: "NUMBER(19)", nullable: false)
+                        .Annotation("Oracle:Identity", "START WITH 1 INCREMENT BY 1"),
+                    id_ponto = table.Column<long>(type: "NUMBER(19)", nullable: false),
+                    data_solicitacao = table.Column<DateTime>(type: "TIMESTAMP(7)", nullable: false),
+                    data_coleta = table.Column<DateTime>(type: "TIMESTAMP(7)", nullable: true),
                     quantidade_coletada_kg = table.Column<decimal>(type: "decimal(10,2)", nullable: true),
-                    status = table.Column<string>(type: "TEXT", maxLength: 15, nullable: false)
+                    status = table.Column<string>(type: "NVARCHAR2(15)", maxLength: 15, nullable: false)
                 },
                 constraints: table =>
                 {
@@ -95,13 +95,13 @@ namespace EcoTrack.Esg.Api.Data.Migrations
                 name: "TB_DESCARTE",
                 columns: table => new
                 {
-                    id_descarte = table.Column<long>(type: "INTEGER", nullable: false)
-                        .Annotation("Sqlite:Autoincrement", true),
-                    id_ponto = table.Column<long>(type: "INTEGER", nullable: false),
-                    id_tipo_residuo = table.Column<long>(type: "INTEGER", nullable: false),
+                    id_descarte = table.Column<long>(type: "NUMBER(19)", nullable: false)
+                        .Annotation("Oracle:Identity", "START WITH 1 INCREMENT BY 1"),
+                    id_ponto = table.Column<long>(type: "NUMBER(19)", nullable: false),
+                    id_tipo_residuo = table.Column<long>(type: "NUMBER(19)", nullable: false),
                     quantidade_kg = table.Column<decimal>(type: "decimal(10,2)", nullable: false),
-                    data_descarte = table.Column<DateTime>(type: "TEXT", nullable: false),
-                    descarte_correto = table.Column<string>(type: "TEXT", maxLength: 1, nullable: false)
+                    data_descarte = table.Column<DateTime>(type: "TIMESTAMP(7)", nullable: false),
+                    descarte_correto = table.Column<string>(type: "NVARCHAR2(1)", maxLength: 1, nullable: false)
                 },
                 constraints: table =>
                 {
@@ -124,14 +124,14 @@ namespace EcoTrack.Esg.Api.Data.Migrations
                 name: "TB_NOTIFICACAO",
                 columns: table => new
                 {
-                    id_notificacao = table.Column<long>(type: "INTEGER", nullable: false)
-                        .Annotation("Sqlite:Autoincrement", true),
-                    id_ponto = table.Column<long>(type: "INTEGER", nullable: false),
-                    id_descarte = table.Column<long>(type: "INTEGER", nullable: true),
-                    tipo_notificacao = table.Column<string>(type: "TEXT", maxLength: 30, nullable: false),
-                    mensagem = table.Column<string>(type: "TEXT", maxLength: 400, nullable: false),
-                    data_criacao = table.Column<DateTime>(type: "TEXT", nullable: false),
-                    status_envio = table.Column<string>(type: "TEXT", maxLength: 15, nullable: false)
+                    id_notificacao = table.Column<long>(type: "NUMBER(19)", nullable: false)
+                        .Annotation("Oracle:Identity", "START WITH 1 INCREMENT BY 1"),
+                    id_ponto = table.Column<long>(type: "NUMBER(19)", nullable: false),
+                    id_descarte = table.Column<long>(type: "NUMBER(19)", nullable: true),
+                    tipo_notificacao = table.Column<string>(type: "NVARCHAR2(30)", maxLength: 30, nullable: false),
+                    mensagem = table.Column<string>(type: "NVARCHAR2(400)", maxLength: 400, nullable: false),
+                    data_criacao = table.Column<DateTime>(type: "TIMESTAMP(7)", nullable: false),
+                    status_envio = table.Column<string>(type: "NVARCHAR2(15)", maxLength: 15, nullable: false)
                 },
                 constraints: table =>
                 {

@@ -14,7 +14,7 @@ using Microsoft.OpenApi.Models;
 var builder = WebApplication.CreateBuilder(args);
 
 // 1. Configuração do Banco de Dados (Suporta SQLite com Migrations, Oracle FIAP, SQL Server LocalDB e InMemory para testes)
-var dbProvider = builder.Configuration["DatabaseProvider"] ?? "Sqlite";
+var dbProvider = builder.Configuration["DatabaseProvider"] ?? "Oracle";
 
 builder.Services.AddDbContext<AppDbContext>(options =>
 {

@@ -10,7 +10,7 @@ services:
     environment:
       - ASPNETCORE_ENVIRONMENT=Development
       - ASPNETCORE_URLS=http://+:8080
-      - DatabaseProvider=Sqlite
+      - DatabaseProvider=Oracle
       - ConnectionStrings__SqliteConnection=Data Source=/app/ecotrack_esg.db
       - ConnectionStrings__OracleConnection=Data Source=oracle.fiap.com.br:1521/ORCL;User Id=RM568149;Password=221005;
       - Jwt__Key=EcoTrackESGSecretKeyForJwtTokenGenerationSecurity2026FIAP

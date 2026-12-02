@@ -25,7 +25,7 @@ COPY --from=build /app/publish .
 
 ENV ASPNETCORE_URLS=http://+:8080 \
     ASPNETCORE_ENVIRONMENT=Development \
-    DatabaseProvider=Sqlite
+    DatabaseProvider=Oracle
 
 EXPOSE 8080
 
