@@ -69,7 +69,8 @@ public class AuthService : IAuthService
 
     private TokenResponseViewModel GenerateJwtToken(UsuarioModel usuario)
     {
-        var secretKey = _configuration["Jwt:Key"] ?? "EcoTrackESGSecretKeyForJwtTokenGenerationSecurity2026FIAP";
+        var secretKey = _configuration["Jwt:Key"]
+            ?? throw new InvalidOperationException("Jwt:Key must be configured.");
         var issuer = _configuration["Jwt:Issuer"] ?? "EcoTrack.Esg.Api";
         var audience = _configuration["Jwt:Audience"] ?? "EcoTrack.Esg.Clients";
         var expirationHours = int.TryParse(_configuration["Jwt:ExpirationHours"], out var h) ? h : 24;

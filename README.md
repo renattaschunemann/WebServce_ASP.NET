@@ -79,15 +79,23 @@ dotnet test
 ## 🐳 Execução via Docker ou Local
 
 ### Opção 1: Docker / Docker Compose
+Configure as variáveis `ORACLE_CONNECTION_STRING` e `JWT_KEY` em um arquivo `.env` local (não versionado) antes de iniciar. A chave JWT deve ter pelo menos 32 caracteres.
 ```bash
 docker compose up --build
 ```
 A API estará disponível em `http://localhost:8080/swagger`.
 
 ### Opção 2: Execução Local no VS Code (.NET 8 CLI)
+O ambiente `Development` usa um banco em memória com dados de demonstração. Os dados são reiniciados quando a API é encerrada.
 ```bash
 dotnet run --project EcoTrack.Esg.Api --urls "http://localhost:8080"
 ```
 * **Swagger UI**: `http://localhost:8080/swagger`
 * **Insomnia / Postman**: Importe os arquivos das pastas `insomnia/` ou `postman/` (ou do pacote `EcoTrack_ESG_API_Postman_Insomnia.zip`).
+
+### Fluxo das coleções Insomnia e Postman
+1. Envie `Login (Admin)` primeiro. Insomnia referencia a resposta do login; Postman salva o token em `tokenJwt`. O login de cidadão não substitui o token administrativo.
+2. Envie as requisições na ordem exibida na coleção. As exclusões referenciam os IDs retornados pelas respectivas criações; a exclusão do ecoponto criado é possível porque ele ainda não possui histórico.
+3. `Registrar Novo Usuário` e `Cadastrar Novo Tipo de Resíduo` usam valores únicos para permitir repetir a coleção.
+4. `Cancelar Ordem de Coleta` cancela a solicitação criada por `Solicitar Coleta Manual`, enquanto a conclusão atua sobre a ordem de demonstração `1`.
 

@@ -35,8 +35,6 @@ collection:
         headers:
           - name: Content-Type
             value: application/json
-          - name: Authorization
-            value: Bearer {{ _.tokenJwt }}
         settings:
           renderRequestBody: true
           encodeUrl: true
@@ -65,8 +63,6 @@ collection:
         headers:
           - name: Content-Type
             value: application/json
-          - name: Authorization
-            value: Bearer {{ _.tokenJwt }}
         settings:
           renderRequestBody: true
           encodeUrl: true
@@ -89,15 +85,12 @@ collection:
           mimeType: application/json
           text: |-
             {
-              "login": "novo.cidadao@ecotrack.com",
-              "senha": "12345678",
-              "role": "CIDADAO"
+              "login": "{% faker 'randomEmail' %}",
+              "senha": "12345678"
             }
         headers:
           - name: Content-Type
             value: application/json
-          - name: Authorization
-            value: Bearer {{ _.tokenJwt }}
         settings:
           renderRequestBody: true
           encodeUrl: true
@@ -166,9 +159,9 @@ collection:
           mimeType: application/json
           text: |-
             {
-              "nome": "Baterias e Pilhas Port?teis",
+              "nome": "Baterias e Pilhas {% faker 'guid' %}",
               "reciclavel": "S",
-              "destinacaoCorreta": "Logística reversa obrigat?ria em postos e cooperativas especializadas"
+              "destinacaoCorreta": "Logística reversa obrigatória em postos e cooperativas especializadas"
             }
         headers:
           - name: Content-Type
@@ -197,9 +190,9 @@ collection:
           mimeType: application/json
           text: |-
             {
-              "nome": "Plásticos e Polímeros Recicl?veis",
+              "nome": "Plásticos e Polímeros Recicláveis",
               "reciclavel": "S",
-              "destinacaoCorreta": "Lavar embalagens com ?gua de reuso para retirar res?duos orgânicos"
+              "destinacaoCorreta": "Lavar embalagens com água de reuso para retirar resíduos orgânicos"
             }
         headers:
           - name: Content-Type
@@ -214,7 +207,7 @@ collection:
             send: true
             store: true
           rebuildPath: true
-      - url: "{{ _.baseUrl }}/api/tipos-residuos/6"
+      - url: "{{ _.baseUrl }}/api/tipos-residuos/{% response 'body', 'req_a45d1f0cbfd34f76bbdd212b2a6c62', 'b64::JC5pZA==::46b', 'never', 60 %}"
         name: Excluir Tipo de Resíduo (DELETE)
         meta:
           id: req_9b583a6f5b0a4825bc8f3361dfb190
@@ -224,7 +217,9 @@ collection:
           description: ""
           sortKey: -1793240074840
         method: DELETE
-        headers: []
+        headers:
+          - name: Authorization
+            value: Bearer {{ _.tokenJwt }}
         settings:
           renderRequestBody: true
           encodeUrl: true
@@ -347,7 +342,7 @@ collection:
             {
               "idTipoResiduo": 1,
               "nome": "Ecoponto Central - Plásticos Expandido",
-              "localizacao": "Pra?a da S?, 100 - Centro Histórico",
+              "localizacao": "Praça da Sé, 100 - Centro Histórico",
               "capacidadeKg": 600.0,
               "limiteAlertaKg": 480.0
             }
@@ -364,7 +359,7 @@ collection:
             send: true
             store: true
           rebuildPath: true
-      - url: "{{ _.baseUrl }}/api/pontos-coleta/1/status"
+      - url: "{{ _.baseUrl }}/api/pontos-coleta/{% response 'body', 'req_e0ec2e327b10404f8dbce4c49fdc0e', 'b64::JC5pZA==::46b', 'never', 60 %}/status"
         name: Alterar Status Operacional do Ponto (PATCH)
         meta:
           id: req_8d0dd2e25d2041d5bd6adefd03a299
@@ -393,7 +388,7 @@ collection:
             send: true
             store: true
           rebuildPath: true
-      - url: "{{ _.baseUrl }}/api/pontos-coleta/4"
+      - url: "{{ _.baseUrl }}/api/pontos-coleta/{% response 'body', 'req_e0ec2e327b10404f8dbce4c49fdc0e', 'b64::JC5pZA==::46b', 'never', 60 %}"
         name: Excluir Ponto de Coleta (DELETE)
         meta:
           id: req_6c3e732ef0f2426cab7fb47cd0f767
@@ -403,7 +398,9 @@ collection:
           description: ""
           sortKey: -1793240074848
         method: DELETE
-        headers: []
+        headers:
+          - name: Authorization
+            value: Bearer {{ _.tokenJwt }}
         settings:
           renderRequestBody: true
           encodeUrl: true
@@ -412,7 +409,7 @@ collection:
             send: true
             store: true
           rebuildPath: true
-  - name: 4. Descartes (Rastreamento ESG & Automa??es)
+  - name: 4. Descartes (Rastreamento ESG & Automações)
     meta:
       id: fld_0b974d4790f441e2968164e23b4ccf
       created: 1793240074849
@@ -483,7 +480,7 @@ collection:
             store: true
           rebuildPath: true
       - url: "{{ _.baseUrl }}/api/descartes"
-        name: Registrar Descarte Limite Alerta (POST - Automa??o)
+        name: Registrar Descarte Limite Alerta (POST - Automação)
         meta:
           id: req_f052a7060dd64a5885dc847856becf
           created: 1793240074852
@@ -498,7 +495,7 @@ collection:
             {
               "idPonto": 1,
               "idTipoResiduo": 1,
-              "quantidadeKg": 300.0
+              "quantidadeKg": 350.0
             }
         headers:
           - name: Content-Type
@@ -693,7 +690,7 @@ collection:
             send: true
             store: true
           rebuildPath: true
-      - url: "{{ _.baseUrl }}/api/coletas/1/cancelar"
+      - url: "{{ _.baseUrl }}/api/coletas/{% response 'body', 'req_0badd3067ef748e99edda3faf2c84b', 'b64::JC5pZA==::46b', 'never', 60 %}/cancelar"
         name: Cancelar Ordem de Coleta (PATCH)
         meta:
           id: req_4c791b09643744cfae8a4692703052
@@ -703,7 +700,9 @@ collection:
           description: ""
           sortKey: -1793240074862
         method: PATCH
-        headers: []
+        headers:
+          - name: Authorization
+            value: Bearer {{ _.tokenJwt }}
         settings:
           renderRequestBody: true
           encodeUrl: true
@@ -768,7 +767,9 @@ collection:
           description: ""
           sortKey: -1793240074866
         method: PATCH
-        headers: []
+        headers:
+          - name: Authorization
+            value: Bearer {{ _.tokenJwt }}
         settings:
           renderRequestBody: true
           encodeUrl: true
@@ -819,5 +820,5 @@ environments:
     isPrivate: false
   data:
     baseUrl: http://localhost:8080
-    tokenJwt: ""
+    tokenJwt: "{% response 'body', 'req_de45a3c9d32f45d9a9b2cfc3df9ff8', 'b64::JC50b2tlbg==::46b', 'always', 60 %}"
 

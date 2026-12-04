@@ -5,6 +5,7 @@ FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
 WORKDIR /src
 
 # Copia os arquivos de projeto e solução para restaurar dependências em cache
+COPY ["global.json", "./"]
 COPY ["EcoTrack.Esg.sln", "./"]
 COPY ["EcoTrack.Esg.Api/EcoTrack.Esg.Api.csproj", "EcoTrack.Esg.Api/"]
 COPY ["EcoTrack.Esg.Tests/EcoTrack.Esg.Tests.csproj", "EcoTrack.Esg.Tests/"]

@@ -12,8 +12,8 @@ services:
       - ASPNETCORE_URLS=http://+:8080
       - DatabaseProvider=Oracle
       - ConnectionStrings__SqliteConnection=Data Source=/app/ecotrack_esg.db
-      - ConnectionStrings__OracleConnection=Data Source=oracle.fiap.com.br:1521/ORCL;User Id=RM568149;Password=221005;
-      - Jwt__Key=EcoTrackESGSecretKeyForJwtTokenGenerationSecurity2026FIAP
+      - ConnectionStrings__OracleConnection=${ORACLE_CONNECTION_STRING:?Set ORACLE_CONNECTION_STRING in .env}
+      - Jwt__Key=${JWT_KEY:?Set JWT_KEY in .env}
     ports:
       - "8080:8080"
     networks:

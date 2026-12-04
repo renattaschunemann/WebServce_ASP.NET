@@ -21,6 +21,12 @@ builder.Services.AddDbContext<AppDbContext>(options =>
     if (dbProvider.Equals("Oracle", StringComparison.OrdinalIgnoreCase))
     {
         var oracleConn = builder.Configuration.GetConnectionString("OracleConnection");
+        if (string.IsNullOrWhiteSpace(oracleConn))
+        {
+            throw new InvalidOperationException(
+                "ConnectionStrings:OracleConnection must be configured when DatabaseProvider is Oracle.");
+        }
+
         options.UseOracle(oracleConn, oracleOptions =>
             oracleOptions.UseOracleSQLCompatibility(OracleSQLCompatibility.DatabaseVersion19));
     }
@@ -80,7 +86,17 @@ builder.Services.AddControllers()
     });
 
 // 6. Autenticação JWT Bearer e Autorização RBAC (ADMIN, OPERADOR, CIDADAO)
-var jwtKey = builder.Configuration["Jwt:Key"] ?? "EcoTrackESGSecretKeyForJwtTokenGenerationSecurity2026FIAP";
+var jwtKey = builder.Configuration["Jwt:Key"];
+if (string.IsNullOrWhiteSpace(jwtKey))
+{
+    throw new InvalidOperationException("Jwt:Key must be configured.");
+}
+
+if (Encoding.UTF8.GetByteCount(jwtKey) < 32)
+{
+    throw new InvalidOperationException("Jwt:Key must contain at least 32 UTF-8 bytes.");
+}
+
 var jwtIssuer = builder.Configuration["Jwt:Issuer"] ?? "EcoTrack.Esg.Api";
 var jwtAudience = builder.Configuration["Jwt:Audience"] ?? "EcoTrack.Esg.Clients";
 

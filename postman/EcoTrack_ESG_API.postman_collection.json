@@ -1,0 +1,859 @@
+﻿{
+  "info": {
+    "_postman_id": "ecotrack-esg-api-collection-2026",
+    "name": "EcoTrack ESG API - Gestão de Resíduos",
+    "description": "Collection completa com todos os endpoints e operações CRUD (GET, POST, PUT, DELETE, PATCH) do microsserviço RESTful EcoTrack ESG (FIAP)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    },
+    {
+      "key": "tokenJwt",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Autenticação",
+      "item": [
+        {
+          "name": "Login (Admin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"login\": \"admin@ecotrack.com\",\n  \"senha\": \"12345678\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "var jsonData = pm.response.json();",
+                  "if (jsonData.token) {",
+                  "    pm.collectionVariables.set(\"tokenJwt\", jsonData.token);",
+                  "    console.log(\"Token JWT atualizado na variável de coleção!\");",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login (Cidadão)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"login\": \"cidadao@ecotrack.com\",\n  \"senha\": \"12345678\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Registrar Novo Usuário",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"login\": \"{{$randomEmail}}\",\n  \"senha\": \"12345678\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Tipos de Resíduos",
+      "item": [
+        {
+          "name": "Listar Catálogo de Resíduos (GET)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/tipos-residuos?page=0&size=10",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "tipos-residuos"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Buscar Tipo de Resíduo por ID (GET)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/tipos-residuos/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "tipos-residuos",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Cadastrar Novo Tipo de Resíduo (POST)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenJwt}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/tipos-residuos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "tipos-residuos"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Baterias e Pilhas {{$guid}}\",\n  \"reciclavel\": \"S\",\n  \"destinacaoCorreta\": \"Logística reversa obrigatória em postos e cooperativas especializadas\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set(\"newTipoResiduoId\", pm.response.json().id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Atualizar Tipo de Resíduo (PUT)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenJwt}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/tipos-residuos/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "tipos-residuos",
+                "1"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Plásticos e Polímeros Recicláveis\",\n  \"reciclavel\": \"S\",\n  \"destinacaoCorreta\": \"Lavar embalagens com água de reuso para retirar resíduos orgânicos\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Excluir Tipo de Resíduo (DELETE)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenJwt}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/tipos-residuos/{{newTipoResiduoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "tipos-residuos",
+                "{{newTipoResiduoId}}"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Pontos de Coleta",
+      "item": [
+        {
+          "name": "Listar Pontos de Coleta (GET)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/pontos-coleta",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "pontos-coleta"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Filtrar Pontos por Status CHEIO (GET)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/pontos-coleta?status=CHEIO",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "pontos-coleta"
+              ],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "CHEIO"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Buscar Ponto de Coleta por ID (GET)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/pontos-coleta/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "pontos-coleta",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Cadastrar Ponto de Coleta (POST)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenJwt}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/pontos-coleta",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "pontos-coleta"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idTipoResiduo\": 1,\n  \"nome\": \"Ecoponto Bairro Novo - Plásticos\",\n  \"localizacao\": \"Av. Paulista, 2500 - Bela Vista\",\n  \"capacidadeKg\": 400.0,\n  \"limiteAlertaKg\": 320.0\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set(\"createdPontoId\", pm.response.json().id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Atualizar Ponto de Coleta (PUT)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenJwt}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/pontos-coleta/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "pontos-coleta",
+                "1"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idTipoResiduo\": 1,\n  \"nome\": \"Ecoponto Central - Plásticos Expandido\",\n  \"localizacao\": \"Praça da Sé, 100 - Centro Histórico\",\n  \"capacidadeKg\": 600.0,\n  \"limiteAlertaKg\": 480.0\n}"
+            }
+          }
+        },
+        {
+          "name": "Alterar Status Operacional do Ponto (PATCH)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenJwt}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/pontos-coleta/{{createdPontoId}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "pontos-coleta",
+                "{{createdPontoId}}",
+                "status"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"INATIVO\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Excluir Ponto de Coleta (DELETE)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenJwt}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/pontos-coleta/{{createdPontoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "pontos-coleta",
+                "{{createdPontoId}}"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Descartes (Rastreamento ESG & Automações)",
+      "item": [
+        {
+          "name": "Registrar Descarte CORRETO (POST)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenJwt}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/descartes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "descartes"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idPonto\": 1,\n  \"idTipoResiduo\": 1,\n  \"quantidadeKg\": 15.5\n}"
+            }
+          }
+        },
+        {
+          "name": "Registrar Descarte INCORRETO (POST - Feedback Educativo)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenJwt}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/descartes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "descartes"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idPonto\": 1,\n  \"idTipoResiduo\": 3,\n  \"quantidadeKg\": 5.0\n}"
+            }
+          }
+        },
+        {
+          "name": "Registrar Descarte Limite Alerta (POST - Automação)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenJwt}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/descartes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "descartes"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idPonto\": 1,\n  \"idTipoResiduo\": 1,\n  \"quantidadeKg\": 350.0\n}"
+            }
+          }
+        },
+        {
+          "name": "Listar Histórico de Descartes (GET)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/descartes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "descartes"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Filtrar Apenas Descartes Incorretos (GET)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/descartes?correto=N",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "descartes"
+              ],
+              "query": [
+                {
+                  "key": "correto",
+                  "value": "N"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Buscar Descarte por ID (GET)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/descartes/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "descartes",
+                "1"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Gestão de Coletas",
+      "item": [
+        {
+          "name": "Listar Ordens de Coleta (GET)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/coletas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "coletas"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Filtrar Coletas Solicitadas (GET)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/coletas?status=SOLICITADA",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "coletas"
+              ],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "SOLICITADA"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Buscar Ordem de Coleta por ID (GET)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/coletas/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "coletas",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Solicitar Coleta Manual (POST)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenJwt}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/coletas/solicitar",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "coletas",
+                "solicitar"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idPonto\": 2\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set(\"manualColetaId\", pm.response.json().id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Concluir Coleta e Reativar Ponto (PATCH)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenJwt}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/coletas/1/concluir",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "coletas",
+                "1",
+                "concluir"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"quantidadeColetadaKg\": 480.0\n}"
+            }
+          }
+        },
+        {
+          "name": "Cancelar Ordem de Coleta (PATCH)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenJwt}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/coletas/{{manualColetaId}}/cancelar",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "coletas",
+                "{{manualColetaId}}",
+                "cancelar"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "6. Notificações e Alertas",
+      "item": [
+        {
+          "name": "Listar Todas as Notificações (GET)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/notificacoes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "notificacoes"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Listar Notificações Pendentes (GET)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/notificacoes/pendentes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "notificacoes",
+                "pendentes"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Marcar Notificação como Enviada (PATCH)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenJwt}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/notificacoes/1/marcar-enviada",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "notificacoes",
+                "1",
+                "marcar-enviada"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "7. Dashboard & Indicadores ESG",
+      "item": [
+        {
+          "name": "Consultar Indicadores Consolidados ESG (GET)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/dashboard/indicadores",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "dashboard",
+                "indicadores"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
