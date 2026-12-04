@@ -4,6 +4,7 @@ using System.Text;
 using EcoTrack.Esg.Api.Data;
 using EcoTrack.Esg.Api.Exceptions;
 using EcoTrack.Esg.Api.Models;
+using EcoTrack.Esg.Api.Models.Enums;
 using EcoTrack.Esg.Api.ViewModels.Auth;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
@@ -57,7 +58,7 @@ public class AuthService : IAuthService
         {
             Login = login,
             Senha = request.Senha,
-            Role = request.Role
+            Role = UserRole.CIDADAO
         };
 
         _context.Usuarios.Add(novoUsuario);
